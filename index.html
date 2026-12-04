@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <section class="center-column">
+        <section class="preview-panel panel">
+          <div class="preview-stage-wrap">
+            <div class="preview-stage" id="previewStage">
+              <input id="fileInput" type="file" accept="video/*" multiple hidden />
+              <canvas id="previewCanvas" width="1280" height="720"></canvas>
+              <div id="previewEmpty" class="preview-empty">
+                <button id="emptyAddBtn">Add video</button>
+              </div>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="transport-left">
+              <span id="currentTime" class="timecode">00:00.00</span><span class="time-separator">/</span><span id="totalTime" class="timecode muted">00:00.00</span>
+            </div>
+            <button id="playBtn" class="play-button" title="Play">▶</button>
+            <div class="transport-right">
+              <input id="musicInput" type="file" accept="audio/*" multiple hidden />
+              <button id="addClipBtn">＋ Clip</button>
+              <button id="addMusicBtn" title="Add music (auto-fits to video length)">♫ Music</button>
+              <button id="splitBtn" title="Split at playhead (Ctrl+B)">Split</button>
+              <button id="mixBtn" title="Apply 0.5s mix transition to every cut">Mix</button>
+              <button id="deleteBtn" title="Delete selected (Delete)">Delete</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="timeline-panel panel">
+          <div class="timeline-scroll" id="timelineScroll">
+            <div class="timeline-canvas" id="timelineCanvas">
+              <div class="track-corner"></div>
+              <div id="timelineRuler" class="timeline-ruler"></div>
+              <div class="track-label">
+                <span>Video</span><span>Text</span><span>Music</span><span>TTS</span>
+              </div>
+              <div class="track-area" id="trackArea">
+                <div id="timelineClips" class="lane"></div>
+                <div id="textClips" class="lane"></div>
+                <div id="musicClips" class="lane"></div>
+                <div id="ttsClips" class="lane lane-tts"></div>
+                <div id="playhead" class="playhead">
+                  <div class="playhead-cap"></div>
+                  <div class="playhead-line"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="panel settings-panel">
+        <div class="settings-heading">
+          <h2>Settings</h2>
+          <div class="heading-actions">
+            <div class="project-menu-wrap">
+              <button id="projectMenuBtn">Project ▾</button>
+              <div id="projectMenu" class="project-menu hidden">
+                <button id="projectExportBtn">Save project</button>
+                <button id="projectImportBtn">Load project</button>
+              </div>
+            </div>
+            <input id="projectFileInput" type="file" accept=".fpgproject" hidden />
+            <button id="exportBtn">Export</button>
+          </div>
+        </div>
+        <div class="settings-content">
+          <div class="setting-section">
+            <button id="addTextPanelBtn" class="wide">＋ Add text at playhead</button>
+          </div>
+          <div id="textEditor" class="setting-section hidden">
+            <div class="field-row">
+              <label class="field-label" for="textContent">Text</label>
+              <span id="textMeta" class="field-value"></span>
+            </div>
+            <div class="delete-row">
+              <button id="deleteTextOnlyBtn" title="Remove the text overlay but keep the TTS audio on the timeline">Delete text</button>
+              <button id="deleteTextAndTtsBtn" title="Remove both the text overlay and its TTS audio">Delete text + TTS</button>
+            </div>
+            <textarea id="textContent" class="text-control" rows="4" maxlength="160" spellcheck="false"></textarea>
+            <div class="field-group">
+              <button id="generateTtsBtn" class="wide" type="button">Generate TTS &amp; Fit Text</button>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="textBaseColor">Default color</label>
+              <input id="textBaseColor" type="color" value="#ffffff" />
+            </div>
+            <div class="field-group">
+              <div class="field-label">Color a word</div>
+              <div class="word-color-add-row">
+                <input id="wordColorTarget" type="text" placeholder="word" spellcheck="false" />
+                <input id="wordColorPicker" type="color" value="#ff4444" />
+                <button id="wordColorAddBtn">Apply</button>
+              </div>
+              <div id="wordColorList" class="word-color-list"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="exportModal" class="modal-backdrop hidden">
+      <div class="export-modal">
+        <h2 id="exportTitle">Exporting your video</h2>
+        <p id="exportMessage" aria-live="polite"></p>
+        <div class="progress-track"><div id="exportProgress" class="progress-fill"></div></div>
+        <div class="progress-meta">
+          <span id="exportPercent">0%</span><span id="exportEta">Preparing…</span>
+        </div>
+        <div id="exportResult" class="export-result hidden"></div>
+        <button id="cancelExportBtn" class="modal-close hidden">Cancel export</button>
+        <button id="closeExportBtn" class="modal-close hidden">Close</button>
+      </div>
+    </div>
+
+    <span id="watermarkStyleSource" class="watermark-style-source" aria-hidden="true"></span>
+
+    <script src="scripts/app.js"></script>
+    <script src="scripts/video.js"></script>
+    <script src="scripts/timeline.js"></script>
+    <script src="scripts/playback.js"></script>
+    <script src="scripts/watermark.js"></script>
+    <script src="scripts/subtitle.js"></script>
+    <script src="scripts/tts.js"></script>
+    <script src="scripts/music.js"></script>
+    <script src="scripts/export.js"></script>
+    <script src="scripts/project.js"></script>
+    <script src="scripts/toolbar.js"></script>
+  </body>
+</html>

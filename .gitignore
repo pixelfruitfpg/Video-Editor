@@ -1,0 +1,11 @@
+# Python virtual environments
+venv_tts/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Other
+.env
